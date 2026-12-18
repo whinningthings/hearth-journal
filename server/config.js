@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 
-export const CONFIG_PATH = path.join(ROOT, 'hearth.config.json');
+export const CONFIG_PATH = process.env.HEARTH_CONFIG_PATH
+  ? path.resolve(process.env.HEARTH_CONFIG_PATH)
+  : path.join(ROOT, 'hearth.config.json');
 
 function expandPath(value) {
   return String(value ?? '').replace(/^~(?=$|\/)/, os.homedir());
@@ -37,6 +39,8 @@ export const MEDIA_DIR = path.join(DATA_DIR, 'media');
 /** Where "Publish to website" writes by default: the local clone of the site. */
 export const DEFAULT_SITE_DIR = CONFIG.siteDir
   ? path.resolve(expandPath(CONFIG.siteDir))
-  : ROOT;
+  : process.env.HEARTH_PACKAGED
+    ? ''
+    : ROOT;
 
 export const PROJECT_ROOT = ROOT;

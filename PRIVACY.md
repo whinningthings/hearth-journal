@@ -7,7 +7,8 @@ a description of the architecture, not a promise about your behaviour.
 
 - No accounts, sign-ups, or identity of any kind.
 - No telemetry, analytics, crash reporting, or usage counters.
-- No update checks, remote config, or feature flags.
+- No update checks, remote config, or feature flags. New versions are manual
+  downloads; the app never asks whether one exists.
 - No cloud sync of its own. If the journal folder happens to be inside Proton
   Drive (or Dropbox, or iCloud), that is your file sync doing the syncing.
 - No outbound requests when reading, writing, saving, publishing, or opening
@@ -21,7 +22,8 @@ a description of the architecture, not a promise about your behaviour.
 | Images added through the editor | `<dataDir>/media/` |
 | Published posts | `<website>/content/posts/` |
 | Published images | `<website>/assets/blog/` |
-| App log | `~/Library/Logs/Hearth.log` (macOS app only) |
+| App log | `<app config>/hearth.log` (desktop app) |
+| Installer runtime | the app ships its own Node runtime; no system install required |
 
 Nothing is written anywhere else. The data folder is whatever
 `hearth.config.json` says (or `~/.hearth` if it says nothing).
@@ -40,8 +42,9 @@ Nothing is written anywhere else. The data folder is whatever
 
 ## Dependencies
 
-The runtime is React (bundled), Node's built-in HTTP and SQLite modules, and
-the files on disk. Fonts are self-hosted in `public/fonts`. There is no
+The desktop app bundles a Node runtime so users do not have to install one. The
+runtime is React (bundled), Node's built-in HTTP and SQLite modules, and the
+files on disk. Fonts are self-hosted in `public/fonts`. There is no
 analytics package, no cloud SDK, and no third-party script tag. Development
 adds Vite and oxlint; neither ships in the built app.
 

@@ -29,9 +29,31 @@ email.
 **What it is not:** a hosted service, a mobile app, or a company. It is a folder
 you run.
 
-Public release: [**1.0.0**](https://github.com/whinningthings/hearth-journal/releases/tag/v1.0.0) — [changelog](CHANGELOG.md).
+Public release: [**1.1.0**](https://github.com/whinningthings/hearth-journal/releases/latest) — [changelog](CHANGELOG.md).
 
-## Run it
+## Download
+
+The [latest release](https://github.com/whinningthings/hearth-journal/releases/latest)
+has installers:
+
+- **macOS** — `.dmg` for Apple Silicon and Intel
+- **Windows** — x64 `.exe`
+
+No Node install, no terminal, no `npm`. The installer carries everything.
+
+They are **unsigned** because certificates cost money and this does not. That
+means one extra step the first time:
+
+- **macOS:** right-click Hearth → **Open** → **Open**, or allow it under
+  System Settings → Privacy & Security.
+- **Windows:** on the SmartScreen notice, click **More info** → **Run anyway**.
+
+After that it behaves like a normal app. The journal starts in
+`~/Documents/Hearth`; point it somewhere else (Proton Drive, for instance) in
+**Settings**. Updates are manual: Hearth does not check for them, and does not
+phone home to ask.
+
+## Run from source
 
 Node 24 or newer (it uses the built-in `node:sqlite`, so there is no native
 module to compile and no database server to install).
@@ -50,7 +72,7 @@ npm start            # http://127.0.0.1:5188
 
 Both processes bind to loopback only. Nothing listens on your network.
 
-### As a Mac app, for this machine
+### The older Mac-only shell
 
 `scripts/build-app.sh` compiles a small native window (Swift + WKWebView) and
 assembles `~/Applications/Hearth.app`. This is a convenience for your own
@@ -70,18 +92,22 @@ your real browser. The log lives at `~/Library/Logs/Hearth.log`.
 It needs Node 24+ and the Xcode command line tools (`swiftc`). Rebuild it if
 you move the project.
 
-### Why there is no download
+### What's in the installer
 
-Because Hearth is a folder you run, not an app-store product. A one-click
-installer would mean either bundling a whole Node runtime with the app or
-rewriting the backend in Rust; both are real projects, and neither makes the
-journal any more private.
+A Tauri window (Rust + the system WebView) wrapped around the same local
+server, with a Node runtime and the built UI bundled inside. That is where the
+~70 MB download goes. The server binds to a random loopback port, so nothing is
+exposed to your network, and the app still makes no outbound requests.
 
-So the release is source. Clone it, run it, point the data folder at Proton
-Drive or a shoebox, build the local Mac window if you like. If a self-contained
-build ever appears, it will be because the backend moved house — not because
-packaging got cleverer.
+The trade-off is honest: the installer carries a runtime so users do not have
+to. A future Rust port could shed it; until then, this is the simple version.
 
+To build it yourself (Node 24 + Rust + Xcode command line tools on macOS):
+
+```bash
+npm run app:prepare     # fetch and sign the Node sidecar
+npm run app:build       # build the UI and the installer
+```
 ## Where things live
 
 | What | Where |

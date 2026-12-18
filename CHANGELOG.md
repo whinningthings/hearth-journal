@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 — 2026-12-18
+
+Downloadable and still local.
+
+- macOS `.dmg` (Apple Silicon and Intel) and Windows `.exe` installers, built
+  from clean CI runners with `tauri-action`.
+- The desktop app bundles its own Node runtime and the built UI; no Node
+  install, no terminal.
+- Installers are unsigned; the README documents the one-time macOS and Windows
+  bypass honestly.
+- Journal defaults to `~/Documents/Hearth` for new installs, with the folder
+  changeable in Settings. Existing configs keep their Proton Drive paths.
+- No auto-update, no telemetry, no new network calls.
+
 ## 1.0.0 — 2026-12-18
 
 The lamp is lit.

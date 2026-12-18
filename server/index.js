@@ -11,7 +11,9 @@ import { testConnection } from './health.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const DIST = path.join(ROOT, 'dist');
+const DIST = process.env.HEARTH_DIST
+  ? path.resolve(process.env.HEARTH_DIST)
+  : path.join(ROOT, 'dist');
 const PORT = Number(process.env.HEARTH_PORT || 5188);
 const HOST = '127.0.0.1';
 
