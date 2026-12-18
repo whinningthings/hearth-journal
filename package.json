@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A local-first journal and blog editor. SQLite, no accounts, no telemetry, no network.",
+  "description": "A warm local-first journal and blog editor. Markdown underneath, SQLite, private by default, no telemetry.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "server": "node --disable-warning=ExperimentalWarning server/index.js",

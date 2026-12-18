@@ -1,15 +1,35 @@
 # Hearth
 
-A local-first journal and blog editor with the lights on. Entries live in one
-SQLite file on your machine. There are no accounts, no sync, no telemetry, and
-no network calls at runtime. The only thing that leaves Hearth is a markdown
-file you asked it to write.
+> A writing room that fits on your disk, minds its own business, and keeps a
+> small creature in the corner.
+
+Hearth is a local-first journal and blog editor. You write in rich text;
+markdown sits underneath. Entries are **private by default** and live in one
+SQLite file you can copy, back up, or drop into Proton Drive. When something is
+ready, a deliberate button writes a real markdown file into your website's
+repo. No account, no sync service, no analytics, no "we've updated our terms"
+email.
 
 ![Hearth, open on an entry](shots/main.png)
 
-This is the public release of Hearth. The short privacy statement: no accounts,
-no telemetry, no outbound requests, everything in a SQLite file you own. The
-longer one is in [PRIVACY.md](PRIVACY.md).
+**What you get**
+
+- A rich-text editor that is honestly markdown underneath — toolbar, paste
+  conversion, and a source toggle that stays in sync.
+- **Private / Website** as an explicit switch, not a vibe. Private entries are
+  never written to the site; publishing is a separate, deliberate act.
+- Categories, tabs, tags, search, drafts, word counts, reading time, autosave.
+- Publishing into a git-based site: YAML front matter, slugged filenames,
+  local images copied to `assets/blog/`, overwrite warnings.
+- A castle study backdrop, wobbly rules, hand-drawn creatures, and fonts you
+  host yourself.
+- One SQLite file, loopback-only server, no outbound requests. See
+  [PRIVACY.md](PRIVACY.md).
+
+**What it is not:** a hosted service, a mobile app, or a company. It is a folder
+you run.
+
+Public release: **1.0.0** — [release notes](CHANGELOG.md).
 
 ## Run it
 
@@ -217,6 +237,18 @@ throwaway database.
 
 See [PRIVACY.md](PRIVACY.md). The short version: no accounts, no telemetry, no
 outbound requests, loopback-only server, local files all the way down.
+
+## Honest small print
+
+- The Mac app is built locally and not notarised. macOS may look at it the way
+  a cat looks at a closed door; `scripts/build-app.sh` is right there.
+- SQLite is single-writer. One machine at a time if the journal folder syncs.
+- Publishing writes files. It does not run git, deploy anything, or know what a
+  commit is. That last part is on you, and honestly it should be.
+- Images added through the toolbar are copied into the journal. Paths typed by
+  hand as raw markdown are linked as-is.
+- There is no plugin system, no mobile client, and no roadmap with a countdown
+  timer. Features arrive when they are done.
 
 ## Notes
 
