@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+hearth.config.json
+
+# Published markdown is generated; keep the folder, ignore the posts.
+content/posts/*.md
+!content/posts/.gitkeep
