@@ -50,10 +50,12 @@ npm start            # http://127.0.0.1:5188
 
 Both processes bind to loopback only. Nothing listens on your network.
 
-### As a Mac app
+### As a Mac app, for this machine
 
 `scripts/build-app.sh` compiles a small native window (Swift + WKWebView) and
-assembles `~/Applications/Hearth.app`:
+assembles `~/Applications/Hearth.app`. This is a convenience for your own
+machine, not a distributable binary: it records the absolute path to this
+folder, and it is not signed or notarised.
 
 ```bash
 scripts/build-app.sh          # or: scripts/build-app.sh /Applications/Hearth.app
@@ -65,9 +67,20 @@ window. Quitting stops the server; if the app is force-quit, the server notices
 its parent is gone and exits too. Links and **View → Open in Browser** open in
 your real browser. The log lives at `~/Library/Logs/Hearth.log`.
 
-It needs Node 24+ and the Xcode command line tools (`swiftc`). The bundle
-records the absolute path to this folder, so rebuild it if you move the
-project.
+It needs Node 24+ and the Xcode command line tools (`swiftc`). Rebuild it if
+you move the project.
+
+### Why there is no download
+
+Because Hearth is a folder you run, not an app-store product. A one-click
+installer would mean either bundling a whole Node runtime with the app or
+rewriting the backend in Rust; both are real projects, and neither makes the
+journal any more private.
+
+So the release is source. Clone it, run it, point the data folder at Proton
+Drive or a shoebox, build the local Mac window if you like. If a self-contained
+build ever appears, it will be because the backend moved house — not because
+packaging got cleverer.
 
 ## Where things live
 
@@ -240,6 +253,7 @@ outbound requests, loopback-only server, local files all the way down.
 
 ## Honest small print
 
+- Hearth is local-only by design. There is no hosted version and no installer.
 - The Mac app is built locally and not notarised. macOS may look at it the way
   a cat looks at a closed door; `scripts/build-app.sh` is right there.
 - SQLite is single-writer. One machine at a time if the journal folder syncs.
