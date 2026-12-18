@@ -29,7 +29,7 @@ email.
 **What it is not:** a hosted service, a mobile app, or a company. It is a folder
 you run.
 
-Public release: **1.0.0** — [release notes](CHANGELOG.md).
+Public release: [**1.0.0**](https://github.com/whinningthings/hearth-journal/releases/tag/v1.0.0) — [changelog](CHANGELOG.md).
 
 ## Run it
 
